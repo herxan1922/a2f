@@ -61,7 +61,7 @@ class User extends Authenticatable
         $this->two_factor_expires_at = now()->addMinutes(10);
         $this->save();
 
-       Mail::to('fanhyo33@gmail.com')->send(new TwoFactorCodeMail($this));
+       Mail::to('yojyha@gmail.com')->send(new TwoFactorCodeMail($this));
     }
 
     /**
@@ -84,4 +84,9 @@ class User extends Authenticatable
     {
         return $this->two_factor_expires_at < now();
     }
+    protected $casts = [
+    'email_verified_at' => 'datetime',
+    'two_factor_expires_at' => 'datetime', // ✅ Tambahan
+];
+
 }
